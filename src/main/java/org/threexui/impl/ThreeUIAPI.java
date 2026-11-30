@@ -29,6 +29,12 @@ public interface ThreeUIAPI {
      */
     Boolean addClient(@NotNull Client client) throws UnsuccessfulHttpException, ThreeUIException, IOException;
 
+    /** Получить всех клиентов со статистикой трафика (алиас getClientsList). */
+    List<ClientTraffics> getClients() throws UnsuccessfulHttpException, ThreeUIException, IOException;
+
+    /** Сбросить трафик всех клиентов и inbound панели. */
+    Boolean resetAllTraffics() throws UnsuccessfulHttpException, ThreeUIException, IOException;
+
     /**
      * Сбросить статистику трафика для конкретного клиента по его email.
      *

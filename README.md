@@ -22,7 +22,7 @@ Java API-обёртка для панели [3x-ui](https://github.com/MHSanaei/
 <dependency>
     <groupId>com.github.megoRU</groupId>
     <artifactId>3x-ui-wrapper</artifactId>
-    <version>2.5.2</version>
+    <version>2.5.3</version>
 </dependency>
 ```
 
@@ -104,3 +104,11 @@ threeUIAPI.deleteClient("email", true); // сохранить статистик
 - Исправлено ложное исключение при успешном включении/выключении клиента:
   отсутствующее поле skipped или null теперь возвращается как пустой список.
   Реальные пропуски и ошибки API по-прежнему обрабатываются как ошибки.
+
+## Изменения 2.5.3
+
+- Реализован `getClients()` как алиас `getClientsList()`: GET `/panel/api/clients/list`,
+  результат `List<ClientTraffics>` с вложенной статистикой `traffic` и `inboundIds`.
+- Реализован `resetAllTraffics()` как алиас `resetAllInboundsTraffics()`:
+  POST `/panel/api/inbounds/resetAllTraffics`, сбрасывает трафик всех клиентов и inbound.
+- Оба метода проверяют ошибки HTTP и `success: false` стандартными исключениями враппера.

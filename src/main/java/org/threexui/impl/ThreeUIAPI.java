@@ -32,7 +32,7 @@ public interface ThreeUIAPI {
     /** Получить всех клиентов со статистикой трафика (алиас getClientsList). */
     List<ClientTraffics> getClients() throws UnsuccessfulHttpException, ThreeUIException, IOException;
 
-    /** Сбросить трафик всех клиентов и inbound панели. */
+    /** Сбросить трафик всех клиентов панели, сохраняя квоты и сроки действия. Счётчики inbound не меняются. */
     Boolean resetAllTraffics() throws UnsuccessfulHttpException, ThreeUIException, IOException;
 
     /**

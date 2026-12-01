@@ -65,7 +65,7 @@ public class ThreeUIAPIImpl implements ThreeUIAPI {
 
     @Override
     public Boolean resetAllTraffics() throws UnsuccessfulHttpException, ThreeUIException, IOException {
-        return resetAllInboundsTraffics();
+        return parseResponse(StatusResponse.class, new ResetAllClientsTrafficsRequest(host)).isSuccess();
     }
 
     @Override

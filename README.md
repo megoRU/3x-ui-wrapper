@@ -22,7 +22,7 @@ Java API-обёртка для панели [3x-ui](https://github.com/MHSanaei/
 <dependency>
     <groupId>com.github.megoRU</groupId>
     <artifactId>3x-ui-wrapper</artifactId>
-    <version>2.5.3</version>
+    <version>2.5.4</version>
 </dependency>
 ```
 
@@ -110,5 +110,12 @@ threeUIAPI.deleteClient("email", true); // сохранить статистик
 - Реализован `getClients()` как алиас `getClientsList()`: GET `/panel/api/clients/list`,
   результат `List<ClientTraffics>` с вложенной статистикой `traffic` и `inboundIds`.
 - Реализован `resetAllTraffics()` как алиас `resetAllInboundsTraffics()`:
-  POST `/panel/api/inbounds/resetAllTraffics`, сбрасывает трафик всех клиентов и inbound.
+  POST `/panel/api/inbounds/resetAllTraffics`, сбрасывает только трафик inbound. Ошибка выбора endpoint исправлена в 2.5.4.
 - Оба метода проверяют ошибки HTTP и `success: false` стандартными исключениями враппера.
+## Изменения 2.5.4
+
+- Исправлен `resetAllTraffics()`: теперь вызывает POST `/panel/api/clients/resetAllTraffics`
+  и сбрасывает счётчики up/down всех клиентов. Квоты и сроки действия сохраняются.
+- `resetAllInboundsTraffics()` по-прежнему вызывает POST `/panel/api/inbounds/resetAllTraffics`
+  и сбрасывает только счётчики inbound, не клиентские. В 2.5.3 эти операции ошибочно считались одной.
+- Согласно API панели, сброс клиентских счётчиков вызывает перезапуск Xray, если счётчики изменились.
